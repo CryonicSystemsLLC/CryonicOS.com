@@ -44,9 +44,9 @@
     var text = el.textContent.replace(/\s+$/, "");
 
     function finish(copied) {
-      button.textContent = copied ? "Copied" : "Press Ctrl+C";
+      button.textContent = copied ? "Copied" : "Press Ctrl+C or Cmd+C";
       button.setAttribute("data-state", copied ? "done" : "selected");
-      announce(copied ? name + " copied." : name + " selected. Press Ctrl+C to copy it.");
+      announce(copied ? name + " copied." : name + " selected. Press Ctrl+C, or Cmd+C on a Mac, to copy it.");
       window.setTimeout(function () {
         button.textContent = "Copy";
         button.removeAttribute("data-state");

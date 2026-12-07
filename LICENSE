@@ -9,7 +9,8 @@ LLC", with a link to https://cryonicos.com/.
 Not covered by that licence:
 
 - The Cryonic name and the Cryonic logo (assets/cryonic.svg, favicon.ico, apple-touch-icon.png) belong to Cryonic
-  Systems LLC and are not licensed under it or any other licence: see TRADEMARKS.md in the Cryonic OS repository,
+  Systems LLC and are not licensed under it, nor under the code or documentation licences of Cryonic OS: see
+  TRADEMARKS.md in the Cryonic OS repository,
   https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/TRADEMARKS.md. The logo files may be shown to identify
   Cryonic.
 - The photograph assets/johns-hopkins-inlet.jpg: Johns Hopkins Glacier, Glacier Bay National Park and Preserve. NPS

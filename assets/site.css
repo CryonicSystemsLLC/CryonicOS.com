@@ -30,6 +30,7 @@
   --text: #0b1122;
   --text-2: #3b4766;
   --muted: #4f5b78;
+  --text-disabled: #5f6b85;
   --link: #2448c8;
   --link-hover: #1a37a3;
   --border: #d3dcea;
@@ -47,6 +48,7 @@
     --text: #eef3fa;
     --text-2: #b4c3dc;
     --muted: #8193b8;
+    --text-disabled: #8193b8;
     --link: #8caeff;
     --link-hover: #b3c9ff;
     --border: #26325c;
@@ -147,16 +149,20 @@ li + li {
 
 code,
 kbd,
-pre {
+pre,
+samp {
   font-family: var(--font-mono);
 }
 
+/* A command that wraps keeps its border and padding on each line. */
 :not(pre) > code {
   font-size: 0.9em;
   background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 0.3rem;
   padding: 0.05em 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 strong {
@@ -362,6 +368,10 @@ strong {
   font-size: 0.95rem;
 }
 
+.cta-links a {
+  white-space: nowrap;
+}
+
 @media (max-width: 70rem) {
   .hero::after {
     background: linear-gradient(90deg, rgba(8, 13, 26, 0.93) 0%, rgba(8, 13, 26, 0.86) 60%, rgba(8, 13, 26, 0.66) 100%);
@@ -435,6 +445,109 @@ strong {
   .button-download {
     display: flex;
     width: 100%;
+  }
+}
+
+/* Windows' contrast themes drop the button's colour and shadow: a border keeps its shape. */
+@media (forced-colors: active) {
+  .button-download {
+    border: 2px solid ButtonText;
+  }
+}
+
+/* The update button: the quieter second action, under the Download button and again in How updates work. Outlined
+   on a quiet fill, never the Download button's solid ice blue, so that it never competes with it. Until there is an
+   update package it is a disabled <button>: greyed out, not a link, out of the Tab order, no pointer cursor.
+   README.md says how to make it a link, and lists its contrast: every word stays at AA, greyed out too. The hero and
+   the themes change only the variables. */
+.button-update {
+  --update-fg: var(--link);
+  --update-meta: var(--text-2);
+  --update-border: var(--link);
+  --update-bg: var(--surface);
+  --update-hover-bg: var(--tint);
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 1.25rem 0.6rem 1rem;
+  border: 2px solid var(--update-border);
+  border-radius: 0.8rem;
+  background: var(--update-bg);
+  color: var(--update-fg);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* On Frost the fill is navy, so that its text keeps its contrast over the brightest snow */
+.on-frost .button-update {
+  --update-fg: var(--frost-white);
+  --update-meta: #c3cfe3;
+  --update-border: var(--frost-ice);
+  --update-bg: rgba(8, 13, 26, 0.45);
+  --update-hover-bg: rgba(28, 39, 71, 0.7);
+}
+
+a.button-update:hover {
+  background: var(--update-hover-bg);
+  color: var(--update-fg);
+}
+
+.button-update svg {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.button-update .button-label {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.button-update .button-meta {
+  color: var(--update-meta);
+}
+
+.button-update:disabled {
+  --update-fg: var(--text-disabled);
+  --update-meta: var(--text-disabled);
+  --update-border: var(--border);
+  --update-bg: transparent;
+  cursor: default;
+}
+
+/* Greyed out on Frost: dimmer than any link in the hero, on a denser navy fill that keeps it at AA */
+.on-frost .button-update:disabled {
+  --update-fg: #8193b8;
+  --update-meta: #8193b8;
+  --update-border: rgba(180, 195, 220, 0.3);
+  --update-bg: rgba(8, 13, 26, 0.65);
+}
+
+@media (max-width: 30rem) {
+  .button-update {
+    width: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .button-update {
+    border-color: ButtonText;
+  }
+
+  .button-update:disabled {
+    border-color: GrayText;
+  }
+
+  .button-update:disabled,
+  .button-update:disabled .button-meta {
+    color: GrayText;
   }
 }
 
@@ -558,10 +671,20 @@ strong {
   font-size: 0.925rem;
 }
 
+/* A taller target for a finger, with the same look */
+.more a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
 .credit {
   max-width: 46rem;
   margin: 2rem 0 0;
   color: var(--text-2);
+}
+
+.credit + .credit {
+  margin-top: 1rem;
 }
 
 /* Download */
@@ -647,7 +770,7 @@ strong {
   margin-top: 0.9rem;
 }
 
-.file-links a {
+.file-links li > a {
   font-weight: 650;
 }
 
@@ -695,6 +818,7 @@ strong {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 1rem 3rem;
+  margin-bottom: 1.5rem;
 }
 
 /* Code with an optional copy button (assets/copy.js adds the button; the page works without it) */
@@ -846,6 +970,7 @@ thead th {
 .site-footer {
   padding-block: 3rem 2.75rem;
   background: var(--frost-ink);
+  border-top: 1px solid var(--frost-line);
   color: var(--frost-text-2);
   font-size: 0.9rem;
 }
@@ -853,14 +978,20 @@ thead th {
 .footer-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
-  margin: 0 0 2rem;
+  gap: 0 1.5rem;
+  margin: 0 0 1.4rem;
   padding: 0;
   list-style: none;
 }
 
 .footer-nav li + li {
   margin-top: 0;
+}
+
+/* A taller target for a finger, with the same look */
+.footer-nav a {
+  display: inline-block;
+  padding-block: 0.6rem;
 }
 
 .small-print {
@@ -892,7 +1023,27 @@ thead th {
   }
 }
 
+/* Printers drop backgrounds by default, so print uses the light theme's colours whatever the reader's setting,
+   and the Frost parts (header, hero, page heads, footer) come out black on white, their links included. */
 @media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --tint: #eef3fa;
+    --text: #0b1122;
+    --text-2: #3b4766;
+    --muted: #4f5b78;
+    --text-disabled: #5f6b85;
+    --link: #2448c8;
+    --link-hover: #1a37a3;
+    --border: #d3dcea;
+    --control: #7486a8;
+    --focus: #2448c8;
+    --code-bg: #eef3fa;
+    --accent-bar: #406aff;
+  }
+
   .skip,
   .site-nav,
   .copy,
@@ -924,8 +1075,15 @@ thead th {
   .hero-note,
   .cta-links,
   .site-footer,
-  .brand {
+  .brand,
+  .eyebrow,
+  .small-print h2 {
     color: #000000 !important;
+  }
+
+  .on-frost {
+    --link: #000000;
+    --link-hover: #000000;
   }
 
   .hero-inner {
@@ -935,5 +1093,15 @@ thead th {
   .button-download {
     box-shadow: none;
     border: 1px solid #000000;
+  }
+
+  .button-update {
+    border: 1px solid #000000;
+    background: none;
+    color: #000000;
+  }
+
+  .button-update .button-meta {
+    color: #000000;
   }
 }
