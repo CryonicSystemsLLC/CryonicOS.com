@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Cryonic OS 4: a Windows-familiar Cinnamon workstation</title>
+<meta name="description" content="Cryonic OS 4 is a Windows-familiar Cinnamon workstation built from Ubuntu 26.04 packages. Free and open source. Download the public test build for 64-bit PCs.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#080d1a">
+<link rel="canonical" href="https://cryonicos.com/">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/cryonic.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/copy.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cryonic OS">
+<meta property="og:title" content="Cryonic OS 4">
+<meta property="og:description" content="A Windows-familiar Cinnamon workstation built from Ubuntu 26.04 packages. Free and open source.">
+<meta property="og:url" content="https://cryonicos.com/">
+<meta property="og:image" content="https://cryonicos.com/assets/johns-hopkins-inlet.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Johns Hopkins Glacier and its mountains, reflected in still water in Glacier Bay, Alaska">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header on-frost">
+  <div class="container">
+    <a class="brand" href="./"><img src="assets/cryonic.svg" alt="" width="32" height="32">Cryonic OS</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#download">Download</a></li>
+        <li><a href="install.html">Install guide</a></li>
+        <li><a href="#updates">Updates</a></li>
+        <li><a href="#report">Report</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero on-frost" aria-labelledby="hero-title">
+  <img class="hero-photo" src="assets/johns-hopkins-inlet.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Public test build &middot; Build 55</p>
+      <h1 id="hero-title">Cryonic OS 4</h1>
+      <p class="lede">A Windows-familiar Cinnamon workstation, built from Ubuntu&nbsp;26.04 packages.</p>
+      <p class="hero-sub">The installer keeps the graphics driver your card needs, Secure Boot stays on, office and developer tools come on the stick, and Steam is one checkbox away.</p>
+      <a class="button-download" href="https://archive.org/download/cryonic-os-4-build55/cryonic-os-4-build55-amd64.iso">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 16v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="button-text"><span class="button-label">Download Cryonic OS 4</span><span class="button-meta">Build 55 &middot; ISO for 64-bit PCs &middot; <span class="num">@ISO_SIZE@</span></span></span>
+      </a>
+      <p class="cta-links"><a href="https://archive.org/details/cryonic-os-4-build55">All files of this release</a>, on archive.org &middot; <a href="install.html">How to install</a></p>
+      <p class="hero-note">Free and open source. A test build: back up first, and <a href="#limitations">read what to know</a> before you install.</p>
+    </div>
+  </div>
+</section>
+
+<section class="notice" aria-labelledby="test-build-title">
+  <div class="container">
+    <div class="notice-box">
+      <h2 id="test-build-title">This is a test build</h2>
+      <p>Build 55 is a public test build of Cryonic OS 4, not a finished release. Its first testers are the project's owner and a few friends, and you are welcome to join them: back up anything you care about first, and <a href="#limitations">read what to know before you install</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="what" aria-labelledby="what-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="what-title">What you get</h2>
+      <p>Cryonic OS is its own project. It is built from Ubuntu's packages, it is not Ubuntu, and Canonical does not endorse it. Its desktop, Cinnamon, comes from the Linux Mint project, with which Cryonic is not affiliated.</p>
+    </div>
+    <ul class="cards">
+      <li class="card">
+        <h3>Graphics, chosen for your card</h3>
+        <p>One ISO carries the NVIDIA and the AMD/Intel graphics stacks, and the installer keeps what your card needs: NVIDIA's open driver for Turing and newer cards, the closed 580 driver for Maxwell, Pascal and Volta, and Mesa for AMD and Intel.</p>
+        <p class="more"><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/gpu.md">The graphics guide</a></p>
+      </li>
+      <li class="card">
+        <h3>Secure Boot stays on</h3>
+        <p>The boot chain is Ubuntu's, unmodified: shim, then Canonical's signed GRUB and kernel. The NVIDIA drivers are Canonical's signed modules, so there is no key to enrol for them, and nothing asks you to turn Secure Boot off.</p>
+        <p class="more"><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/secure-boot.md">Secure Boot on Cryonic</a></p>
+      </li>
+      <li class="card">
+        <h3>Office, mail and printing on the stick</h3>
+        <p>LibreOffice, Thunderbird, printing and scanning install from the stick, with no internet needed. When you are online, a button on the welcome page adds OnlyOffice from Flathub.</p>
+      </li>
+      <li class="card">
+        <h3>AI and developer tools</h3>
+        <p>Compilers, Python, uv and Docker are on by default. PyTorch and TensorFlow are not frozen into the system: take them from wheels and containers, at the versions your project needs.</p>
+        <p class="more"><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/ai.md">The AI and developer tools</a></p>
+      </li>
+      <li class="card">
+        <h3>Steam, one checkbox away</h3>
+        <p>Tick Gaming in the installer, and Steam, GameMode and MangoHud install from the stick. Ticking it accepts Valve's Steam Subscriber Agreement, and Steam downloads about 500&nbsp;MB more at its first start.</p>
+        <p class="more"><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/steam.md">Gaming on Cryonic</a></p>
+      </li>
+      <li class="card">
+        <h3>No Snap, nothing collected</h3>
+        <p>Snap is off. Firefox and Thunderbird are Mozilla's own packages, and Flathub is set up for other apps. Cryonic itself collects nothing: no telemetry, no crash reports, no usage statistics.</p>
+        <p class="more"><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/privacy.md">What an installed system contacts</a></p>
+      </li>
+    </ul>
+    <p class="credit">Cryonic OS is free and open source: its own code is in <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS">its repository on GitHub</a>, most of it under the MIT licence. The rest of the ISO is other people's software, each package under its own licence; one of them, NVIDIA's driver, is not free software, and the installer removes it where there is no NVIDIA card.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="download" aria-labelledby="download-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="download-title">Download</h2>
+      <p>Cryonic OS 4, build 55, for 64-bit PCs (amd64). The files are hosted by the Internet Archive, at archive.org.</p>
+    </div>
+    <div class="download-panel">
+      <dl class="facts">
+        <div>
+          <dt>File</dt>
+          <dd><code>cryonic-os-4-build55-amd64.iso</code></dd>
+        </div>
+        <div>
+          <dt>Size</dt>
+          <dd class="size num">@ISO_SIZE@</dd>
+        </div>
+        <div>
+          <dt>SHA-256</dt>
+          <dd class="copyable"><code class="hash" data-copy="The SHA-256 checksum">@ISO_SHA256@</code><span class="copy-slot"></span></dd>
+        </div>
+      </dl>
+      <ul class="file-links">
+        <li><a href="https://archive.org/download/cryonic-os-4-build55/cryonic-os-4-build55-amd64.iso">The ISO</a><span>One click downloads it, as the button above does.</span></li>
+        <li><a href="https://archive.org/download/cryonic-os-4-build55/SHA256SUMS">SHA256SUMS</a><span>The same checksum, in the form <code>sha256sum -c</code> reads.</span></li>
+        <li><a href="https://archive.org/download/cryonic-os-4-build55/cryonic-os-4-build55_archive.torrent">Torrent</a><span>The Internet Archive's servers seed it over the web, so it works with no other peers in a client that supports web seeds. It holds every file of the release; you can choose the ISO alone.</span></li>
+        <li><a href="https://archive.org/details/cryonic-os-4-build55">All files of this release</a><span>The release's page on archive.org, with <a href="https://archive.org/download/cryonic-os-4-build55/LICENSE">LICENSE</a> and <a href="https://archive.org/download/cryonic-os-4-build55/NOTICE.txt">NOTICE.txt</a>, the licence notice for the download.</span></li>
+      </ul>
+    </div>
+    <p class="unsigned"><strong>Not signed.</strong> There is no release key yet: the checksum is the only check, and it is no stronger than this page.</p>
+  </div>
+</section>
+
+<section class="section" id="need" aria-labelledby="need-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="need-title">What you need</h2>
+    </div>
+    <ul class="points">
+      <li><strong>A 64-bit PC (amd64) with UEFI firmware.</strong> The ISO has no BIOS boot image, so legacy or CSM boot will not work.</li>
+      <li><strong>At least 2&nbsp;GiB of RAM and a disk of at least 20&nbsp;GiB.</strong> The installer refuses less.</li>
+      <li><strong>A USB stick of 8&nbsp;GB or more.</strong> Writing the ISO to it erases it.</li>
+      <li><strong>Secure Boot can stay on.</strong> Nothing in the install asks you to turn it off.</li>
+      <li><strong>No internet, to install.</strong> Office, the AI and developer tools and Gaming install from the stick. The multimedia codecs and language packs need a connection.</li>
+    </ul>
+    <p><a href="install.html">The install guide</a> takes it from there: writing the stick, starting the PC from it, and the installer's choices, beside Windows too.</p>
+  </div>
+</section>
+
+<section class="section" id="check" aria-labelledby="check-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="check-title">Check the download</h2>
+      <p>Before you write the stick, check that your file is the one the checksum on this page was made from. Open a terminal in the folder that holds the ISO (<code>cd ~/Downloads</code> on Linux and macOS, <code>cd $HOME\Downloads</code> in PowerShell) and run the lines for your system.</p>
+    </div>
+    <div class="codeblock copyable">
+      <div class="codeblock-head"><span>Windows, in PowerShell</span><span class="copy-slot"></span></div>
+      <pre><code data-copy="The PowerShell check">$iso = 'cryonic-os-4-build55-amd64.iso'
+$ok = (Get-FileHash -Algorithm SHA256 -LiteralPath $iso).Hash -eq '@ISO_SHA256@'
+if ($ok) { "${iso}: OK" } else { "${iso}: NOT OK, do not use this file" }</code></pre>
+    </div>
+    <div class="codeblock copyable">
+      <div class="codeblock-head"><span>macOS, in Terminal</span><span class="copy-slot"></span></div>
+      <pre><code data-copy="The macOS check">echo '@ISO_SHA256@  cryonic-os-4-build55-amd64.iso' | shasum -a 256 -c</code></pre>
+    </div>
+    <div class="codeblock copyable">
+      <div class="codeblock-head"><span>Linux, in a terminal</span><span class="copy-slot"></span></div>
+      <pre><code data-copy="The Linux check">echo '@ISO_SHA256@  cryonic-os-4-build55-amd64.iso' | sha256sum -c</code></pre>
+    </div>
+    <p class="measure">Each must print <code>cryonic-os-4-build55-amd64.iso: OK</code>. Anything else: download again, and do not write the file to a stick. A match shows that your file is the one the checksum was made from; without a signature, it is no stronger than this page.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="updates" aria-labelledby="updates-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="updates-title">How updates work</h2>
+      <p>Two kinds of update reach an installed system, and neither needs a reinstall.</p>
+    </div>
+    <div class="split">
+      <div>
+        <h3>Ubuntu's updates arrive by themselves</h3>
+        <p>An installed system applies Ubuntu's security fixes and updates by itself, in the background, and Firefox and Thunderbird updates from Mozilla.</p>
+      </div>
+      <div>
+        <h3>Cryonic's own fixes come as an update bundle</h3>
+        <p>There is no Cryonic package repository yet. A newer build comes as a folder, <code>cryonic-update-b&lt;N&gt;</code>, where <code>&lt;N&gt;</code> is its build number. Put it on a USB stick, or anywhere on the computer, and Cryonic's updater applies it offline: it updates Cryonic's own packages, adds what the newer build has that yours lacks, and keeps your files.</p>
+      </div>
+    </div>
+
+    <h3>Applying a bundle</h3>
+    <ol class="steps">
+      <li>Plug the computer into mains power: on battery the update refuses. Let other installs finish; it waits up to 30 minutes for them.</li>
+      <li>Plug in the stick, open a terminal, and see first what the update would do, with the bundle's number in place of <code>&lt;N&gt;</code>. This changes nothing:
+        <div class="codeblock">
+          <div class="codeblock-head"><span>In a terminal</span></div>
+          <pre><code>sudo sh /media/$USER/*/cryonic-update-b&lt;N&gt;/update.sh --dry-run</code></pre>
+        </div>
+      </li>
+      <li>Run the same line without <code>--dry-run</code>. It shows its plan and asks once, then works on by itself, even if you close the terminal. Do not force the computer off meanwhile. When it says <samp>Done.</samp>, restart the computer.</li>
+    </ol>
+    <p class="measure">The bundle's <code>README.txt</code> has the exact line. If you put the folder somewhere else, put that place where the line has <code>/media/$USER/*</code>: <code>~/Downloads</code>, for example.</p>
+    <ul class="points">
+      <li><strong>There is no way back but a reinstall.</strong> Going back to an earlier build means installing it from its own ISO.</li>
+      <li><strong>A bundle is not signed.</strong> Its checksums show that a copy is undamaged, not who made it: take bundles only from the links on this site.</li>
+      <li><strong>None yet for build 55.</strong> When there is one, it is published on archive.org and linked here.</li>
+    </ul>
+    <p class="more"><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/when-it-breaks.md#an-update-from-a-stick">Everything about update bundles</a>, what the updater's answers mean included.</p>
+  </div>
+</section>
+
+<section class="section" id="limitations" aria-labelledby="limitations-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="limitations-title">Read before you install</h2>
+      <p>The honest list, in short. The whole of it is in <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/known-limitations.md">Known limitations</a>.</p>
+    </div>
+    <ul class="points">
+      <li><strong>It is a test build.</strong> Most of its testing so far has been in virtual machines, and no real graphics card has a recorded result yet. Your hardware report is the test: <a href="#report">how to report</a>.</li>
+      <li><strong>No disk encryption.</strong> Anyone holding the machine can read everything on its disk, your home folder included. If that matters for what you keep on it, do not put it on this build, and do not tick Encrypt in the installer.</li>
+      <li><strong>Beside Windows, follow the guide.</strong> Use Manual partitioning, as <a href="install.html#windows">the install guide</a> says, and suspend BitLocker first. Test disks laid out like Windows have been installed in virtual machines; no test has yet installed beside a real Windows.</li>
+      <li><strong>X11 only.</strong> Cinnamon runs on X11, and the login screen's Wayland entry is not supported. So: no HDR, no fractional scaling per monitor, and variable refresh rate on one monitor only.</li>
+      <li><strong>A new install starts weeks behind on Ubuntu's updates</strong> and installs them in the background. Until they are in, installing an app can fail on a lock: try again later.</li>
+      <li><strong>No way back from an update bundle</strong> but a reinstall.</li>
+      <li><strong>Snap is off.</strong> Software published only as a snap is not available.</li>
+      <li><strong>English first.</strong> The interface is English unless you install online and language packs for your language can be fetched.</li>
+      <li><strong>UEFI only, and no hibernation.</strong></li>
+      <li><strong>The installer's Support, Known issues and Release notes buttons</strong> point at a placeholder address in this build. Use this site instead.</li>
+    </ul>
+    <p>The guides: <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/install.md">Installing</a> &middot; <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/gpu.md">Graphics</a> &middot; <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/secure-boot.md">Secure Boot</a> &middot; <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/when-it-breaks.md">When it breaks</a> &middot; <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/privacy.md">Privacy</a></p>
+  </div>
+</section>
+
+<section class="section section-alt" id="report" aria-labelledby="report-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="report-title">Report</h2>
+      <p>Reports go to the project's repository on GitHub. Its issues are public: everyone can read what you write and attach there.</p>
+    </div>
+    <ul class="cards">
+      <li class="card">
+        <h3>Your hardware, working or not</h3>
+        <p>The Hardware report form. "It works" is wanted too: your machine may be one the project cannot test.</p>
+        <p class="more"><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/issues/new/choose">Open a hardware report</a></p>
+      </li>
+      <li class="card">
+        <h3>Something broken</h3>
+        <p>The Bug report form, with the file that <code>cryonic-report</code> writes when you run it in a terminal. It sends nothing anywhere: read the file, then attach it.</p>
+        <p class="more"><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/issues/new/choose">Open a bug report</a> &middot; <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/when-it-breaks.md">When it breaks</a></p>
+      </li>
+      <li class="card">
+        <h3>A security problem</h3>
+        <p>Never in a public issue. Report it privately, as <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/SECURITY.md">SECURITY.md</a> says. Reports are acknowledged within 7 days.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="privacy" aria-labelledby="privacy-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="privacy-title">Privacy on this site</h2>
+    </div>
+    <ul class="points">
+      <li><strong>No cookies, no analytics, nothing from elsewhere.</strong> This site sets no cookies, counts no visits and loads nothing from another host: no web fonts, no scripts, no embeds. Its pages also ask your browser not to tell the sites they link to that you came from here.</li>
+      <li><strong>GitHub serves this site.</strong> It is hosted on GitHub Pages, and GitHub logs and stores the IP address of each visitor for security purposes (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>; <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>).</li>
+      <li><strong>The Internet Archive serves the download.</strong> archive.org receives your IP address when you download, under <a href="https://archive.org/about/terms.php">its own terms and privacy policy</a>.</li>
+      <li><strong>In a torrent, the other peers see your IP address.</strong></li>
+      <li><strong>Issues are public.</strong> What you write and attach in the project's GitHub issues can be read by everyone, under GitHub's privacy statement.</li>
+      <li><strong>Cryonic itself collects nothing.</strong> <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/privacy.md">What an installed system contacts</a>, and when.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer on-frost">
+  <div class="container">
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="#download">Download</a></li>
+        <li><a href="install.html">Install guide</a></li>
+        <li><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/known-limitations.md">Known limitations</a></li>
+        <li><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS">Source code</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="small-print">
+      <h2>The small print</h2>
+      <p>The Cryonic name and logo belong to Cryonic Systems LLC and are not under the code or documentation licences (<a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>). Unmodified copies of the ISO may use the name; modified builds may not. Ubuntu is a trademark of Canonical Ltd.; Cryonic is built from Ubuntu 26.04 LTS packages and is not endorsed by Canonical. Cinnamon and Linux Mint are trademarks of their respective owners. Windows, NVIDIA, AMD, Intel, Steam and other product names are trademarks of their owners and appear here only to identify hardware and software.</p>
+      <p>Cryonic's packaging, scripts and configuration are MIT; its documentation and artwork CC-BY-SA-4.0. The other software on the ISO keeps its own licences, and <a href="https://archive.org/download/cryonic-os-4-build55/NOTICE.txt">NOTICE.txt</a>, beside the ISO, says where to find them. Cryonic OS is provided as is, without warranty of any kind.</p>
+      <p>This site's text and design are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA-4.0</a>. Photograph: Johns Hopkins Glacier, Glacier Bay National Park and Preserve. NPS Photo / S.&nbsp;Tevebaugh. Public domain (work of the U.S. National Park Service), cropped and scaled; neither the NPS nor the United States endorses Cryonic.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

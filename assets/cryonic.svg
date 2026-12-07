@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The Cryonic mark in colour: the owner's 2026-10-09 logo on the steel-blue tile the earlier mark
+       used. Ice-white brackets, ice-blue core with its diamond cut-out, the palette of the earlier
+       ring and core. His SVG's three paths are unchanged, scaled by 2/9 so the mark stands 96 units
+       tall (the earlier ring's height) and centred. See icons/cryonic-symbolic.svg. -->
+  <rect width="128" height="128" rx="28" fill="#1b3a57"/>
+  <g transform="translate(64 64) scale(0.2222222) translate(-256 -256)">
+    <path fill="#e6f4fb" d="M242 40 58 146 58 366 242 472 242 402 118 330 118 182 242 110Z"/>
+    <path fill="#e6f4fb" d="M270 40 454 146 454 366 270 472 270 402 394 330 394 182 270 110Z"/>
+    <path fill="#6cc7f0" fill-rule="evenodd" d="M256 143 376 212 376 300 256 369 136 300 136 212Z M256 199 181 256 256 313 331 256Z"/>
+  </g>
+</svg>

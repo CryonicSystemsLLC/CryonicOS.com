@@ -1,0 +1,3 @@
+# cryonicos.com: every page may be indexed. Nothing here is private.
+User-agent: *
+Allow: /

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Install Cryonic OS 4: a short guide</title>
+<meta name="description" content="Write the USB stick on Windows, macOS or Linux, start your PC from it with Secure Boot on, and install Cryonic OS 4, beside Windows too.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#080d1a">
+<link rel="canonical" href="https://cryonicos.com/install.html">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/cryonic.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/copy.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header on-frost">
+  <div class="container">
+    <a class="brand" href="./"><img src="assets/cryonic.svg" alt="" width="32" height="32">Cryonic OS</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="./#download">Download</a></li>
+        <li><a href="install.html" aria-current="page">Install guide</a></li>
+        <li><a href="./#updates">Updates</a></li>
+        <li><a href="./#report">Report</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-head on-frost" aria-labelledby="guide-title">
+  <div class="container">
+    <p class="eyebrow">Install guide</p>
+    <h1 id="guide-title">Install Cryonic OS 4</h1>
+    <p>Write the stick, start your PC from it, install, and the first start. This is the short version: the <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/install.md">full guide</a> has every detail, and says what has and has not been tested.</p>
+  </div>
+</section>
+
+<div class="section guide">
+  <div class="container">
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title" class="label">On this page</h2>
+      <ol>
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#stick">Write the USB stick</a></li>
+        <li><a href="#boot">Start from the stick</a></li>
+        <li><a href="#installer">Install</a></li>
+        <li><a href="#windows">Beside Windows</a></li>
+        <li><a href="#first-start">The first start</a></li>
+        <li><a href="#help">If something goes wrong</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="before">1. Before you start</h2>
+    <ul class="points">
+      <li><strong>Back up anything you care about.</strong> This is a test build, and installing erases the disk or the partition you give it.</li>
+      <li><strong><a href="./#check">Check the download</a>.</strong> It must print OK.</li>
+      <li><strong>You need</strong> a 64-bit PC with UEFI firmware, 2&nbsp;GiB of RAM, 20&nbsp;GiB of disk and a USB stick of 8&nbsp;GB or more (<a href="./#need">the details</a>).</li>
+      <li><strong>On a laptop, stay on mains power and keep the lid open</strong> until the installer's last page: closing the lid suspends the live session, and the install with it.</li>
+      <li><strong>Keeping Windows?</strong> Do <a href="#windows">the Windows steps</a> first.</li>
+    </ul>
+
+    <h2 id="stick">2. Write the USB stick</h2>
+    <p>Writing erases the stick. It has to be written byte for byte, because the PC starts it through an EFI partition inside the image: copying the ISO file onto a formatted stick will not start.</p>
+
+    <h3>On Windows</h3>
+    <p>Use a tool that writes the image byte for byte, which tools call DD or raw mode. Not one that copies files onto the stick or makes a multi-boot stick. With Rufus, for example: choose the stick and the ISO, press Start, and when Rufus asks how to write the image, choose <strong>Write in DD Image mode</strong>, not the ISO Image mode it recommends. No Windows tool has been through the project's own tests yet: please name the one you used in your report.</p>
+
+    <h3>On macOS</h3>
+    <p>In Terminal, find the stick in the list (external, physical), for example <code>/dev/disk4</code>. A wrong number erases that disk instead, so read the list twice.</p>
+    <div class="codeblock copyable">
+      <div class="codeblock-head"><span>macOS, in Terminal</span><span class="copy-slot"></span></div>
+      <pre><code data-copy="The macOS command that lists the disks">diskutil list</code></pre>
+    </div>
+    <p>Then, with your stick's number in place of 4 in each line (note the <code>r</code> in <code>/dev/rdisk4</code>):</p>
+    <div class="codeblock">
+      <div class="codeblock-head"><span>macOS, in Terminal</span></div>
+      <pre><code>diskutil unmountDisk /dev/disk4
+sudo dd if=cryonic-os-4-build55-amd64.iso of=/dev/rdisk4 bs=4m
+diskutil eject /dev/disk4</code></pre>
+    </div>
+    <p><code>dd</code> shows nothing until it ends; Ctrl+T shows how far it is. If macOS then says it cannot read the disk, choose Eject or Ignore, not Initialize. These steps have not been through the project's own tests.</p>
+
+    <h3>On Linux</h3>
+    <p>Use the whole device, such as <code>/dev/sdX</code>, not a partition such as <code>/dev/sdX1</code>. A wrong name erases that disk instead, so read the <code>lsblk</code> output twice.</p>
+    <div class="codeblock">
+      <div class="codeblock-head"><span>Linux, in a terminal</span></div>
+      <pre><code>lsblk
+sudo dd if=cryonic-os-4-build55-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+    </div>
+    <p>To be sure the stick is a true copy, read it back and compare it with the checksum: <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/hardware-qa.md#2-write-the-stick-and-check-it">how</a>.</p>
+
+    <h2 id="boot">3. Start from the stick</h2>
+    <ul class="points">
+      <li><strong>Leave Secure Boot on.</strong> Nothing in this guide asks you to turn it off. If your PC refuses the stick, please <a href="./#report">report it</a>.</li>
+      <li><strong>With Windows on the PC,</strong> turn Fast Startup off first, or reach the stick through Restart (<a href="#windows">below</a>).</li>
+      <li><strong>Start the PC from its one-time boot menu</strong> and choose the USB stick. The key differs by maker; it is often Esc, F9, F10, F11 or F12, pressed just after power-on.</li>
+    </ul>
+    <p>The stick's menu starts its first entry by itself after 5 seconds:</p>
+    <ul class="points">
+      <li><strong>Try or install Cryonic OS 4</strong>, the normal choice.</li>
+      <li><strong>Cryonic OS 4 (safe graphics)</strong>, for a black or garbled screen.</li>
+      <li><strong>Cryonic OS 4 (and check this stick for errors)</strong>, for a stick you doubt. It checks in the background and shows nothing on the screen: <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/install.md#start-the-installer">how to read its verdict</a>.</li>
+    </ul>
+
+    <h2 id="installer">4. Install</h2>
+    <p>The live session logs in by itself. Open <strong>Install Cryonic OS 4</strong> from the desktop or the menu. The pages ask for your location, keyboard, edition, software, disk and account, then show a summary. <strong>Nothing is written to a disk until you confirm that summary.</strong></p>
+    <ul class="points">
+      <li><strong>Edition:</strong> Desktop (Cinnamon, the normal choice) or Command line (a console login and no desktop).</li>
+      <li><strong>Account:</strong> choose a password you will remember. The login screen always asks for it, and your account can use <code>sudo</code>; there is no root password.</li>
+    </ul>
+
+    <div class="table-wrap" role="region" aria-labelledby="software-caption" tabindex="0">
+      <table>
+        <caption id="software-caption" class="visually-hidden">The installer's software choices</caption>
+        <thead>
+          <tr><th scope="col">Software</th><th scope="col">Default</th><th scope="col">What it is</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Office</th><td>On</td><td>LibreOffice, printing and scanning. On the stick.</td></tr>
+          <tr><th scope="row">AI and developer tools</th><td>On</td><td>Compilers, Python, uv, containers. On the stick. No PyTorch or TensorFlow.</td></tr>
+          <tr><th scope="row">Gaming</th><td>Off</td><td>Steam, GameMode, MangoHud, 32-bit graphics libraries. On the stick. Ticking it accepts Valve's Steam Subscriber Agreement; Steam downloads about 500&nbsp;MB more at its first start.</td></tr>
+          <tr><th scope="row">Multimedia codecs</th><td>Off</td><td>MP3, H.264 and similar. Not on the stick: needs the internet. The welcome page offers them later too.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The disk</h3>
+    <ul class="points">
+      <li><strong>Erase disk</strong> wipes the whole disk you choose and makes a 512&nbsp;MiB EFI partition and an ext4 partition on the rest. Use it only on a disk that holds nothing you want, <strong>never on a disk that also holds Windows or another system</strong>: it takes that system with it.</li>
+      <li><strong>Keeping Windows or another system on the disk:</strong> choose Manual partitioning, as <a href="#windows">Beside Windows</a> says. Not Install alongside, and not Replace a partition.</li>
+      <li><strong>Do not tick Encrypt.</strong> This build has no disk encryption, and if you tick the box it stops the install late, after the partition is formatted.</li>
+      <li><strong>On the summary, read the list of actions.</strong> If it would resize, format or delete a partition you did not mean, go back.</li>
+    </ul>
+    <p>The installer's Support, Known issues and Release notes buttons point at a placeholder address in this build: use this site and the guides on GitHub instead.</p>
+
+    <h2 id="windows">5. Beside Windows</h2>
+    <div class="callout">
+      <p><strong>Installing beside a real Windows has not been tested yet.</strong> These steps were tested in virtual machines, on test disks laid out like Windows. Have backups, and read <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/install.md#beside-windows-or-another-linux-system-manual-partitioning">the full guide's section</a> before you start.</p>
+    </div>
+
+    <h3>In Windows, first</h3>
+    <ol class="steps">
+      <li><strong>BitLocker.</strong> Save the recovery key somewhere that is not this computer, then suspend BitLocker, or turn it off and let it finish decrypting. Do this for every BitLocker volume the PC can see, not only <code>C:</code>; Windows' Device encryption is BitLocker too. The installer stops if it finds an active one. Windows resumes protection at its next start, so keep the key to hand.</li>
+      <li><strong>Fast Startup.</strong> Turn it off (Control Panel &gt; Power Options &gt; Choose what the power buttons do &gt; Change settings that are currently unavailable &gt; clear "Turn on fast startup") and then Shut down. Or leave it on and reach the stick through Restart. Not Sleep.</li>
+      <li><strong>Free space.</strong> Make at least 20&nbsp;GiB of free space by shrinking the Windows partition in Disk Management, not in the installer.</li>
+      <li><strong>Unplug external disks.</strong></li>
+    </ol>
+
+    <h3>In the live session, check the EFI partition's room</h3>
+    <p>The installer writes about 6.3&nbsp;MiB to the EFI partition it shares with Windows, and does not check that it fits. Find that partition (FAT32, <code>vfat</code>) with <code>lsblk -f</code>, then, with its name in place of <code>PART</code>:</p>
+    <div class="codeblock">
+      <div class="codeblock-head"><span>Live session, in a terminal</span></div>
+      <pre><code>lsblk -f
+sudo mount -o ro /dev/PART /mnt; df -h /mnt; sudo umount /mnt</code></pre>
+    </div>
+    <p>Go on with 20&nbsp;MB or more free.</p>
+
+    <h3>In the installer: Manual partitioning</h3>
+    <ol class="steps">
+      <li>Choose <strong>Manual partitioning</strong> and the disk.</li>
+      <li>Select the existing EFI partition (FAT32) and edit it: content <strong>Keep</strong>, mount point <code>/boot/efi</code>. <strong>Never choose Format there:</strong> it deletes the boot files of every other system on the disk.</li>
+      <li>Select the free space and create a partition: file system ext4, mount point <code>/</code>. Do not tick Encrypt.</li>
+      <li>Touch nothing else.</li>
+      <li>On the summary, read the list of actions. If it would resize, format or delete any existing partition, go back.</li>
+    </ol>
+    <p>Leaving the manual page, expect a box headed <strong>EFI system partition recommendation</strong>: Windows' EFI partition is smaller than the installer would like. Press OK and go on, and do not format, resize or replace the EFI partition to meet it. Another box means something else: see <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/install.md#beside-windows-or-another-linux-system-manual-partitioning">the full guide</a>.</p>
+
+    <h3>Starting Windows afterwards</h3>
+    <p>Start Windows from its own entry, Windows Boot Manager, in your PC's boot menu, the first time above all. Cryonic's menu lists Windows too, but public reports from other distributions say BitLocker may then ask for the recovery key. Nothing is lost if you have the key.</p>
+
+    <h2 id="first-start">6. The first start</h2>
+    <ul class="points">
+      <li><strong>The end of the install.</strong> Leave Restart ticked on the last page and press Done. When the screen asks you to remove the installation medium, pull the stick and press Enter; it also goes on by itself within two minutes.</li>
+      <li><strong>The boot menu</strong> stays hidden when Cryonic is the only system on the PC. Beside Windows it shows for 5 seconds and lists Windows too. If Windows starts instead of Cryonic, choose Cryonic in your PC's boot menu, and see <a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/when-it-breaks.md#recovering-a-boot">recovering a boot</a>.</li>
+      <li><strong>Log in</strong> with the account you made.</li>
+      <li><strong>The welcome page.</strong> A few seconds after your first login, a small window offers it. Its buttons add OnlyOffice, the Microsoft core fonts, the multimedia codecs, the Gaming role and more, and each says what it costs. Open it later from the menu: <strong>Welcome to Cryonic OS 4</strong>.</li>
+      <li><strong>Updates in the background.</strong> A new install has weeks of Ubuntu's updates waiting. The automatic updates install them on mains power, from 06:00, or within an hour of a later start. Until they are done, installing an app can fail on a lock: try again later. A Shut Down meanwhile waits for the update step in progress; do not hold the power button.</li>
+    </ul>
+
+    <h2 id="help">7. If something goes wrong</h2>
+    <ul class="points">
+      <li><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/when-it-breaks.md">When it breaks</a>: what to check, the logs a report needs, and recovering a boot.</li>
+      <li><code>cryonic-report</code>, run in a terminal, writes the facts a report needs into one text file and sends nothing anywhere. Read it before you attach it: issues are public.</li>
+      <li><a href="./#report">Report</a> your hardware, working or not, and anything broken.</li>
+    </ul>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer on-frost">
+  <div class="container">
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="./#download">Download</a></li>
+        <li><a href="install.html" aria-current="page">Install guide</a></li>
+        <li><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/docs/known-limitations.md">Known limitations</a></li>
+        <li><a href="https://github.com/CryonicSystemsLLC/Cryonic-OS">Source code</a></li>
+        <li><a href="./#privacy">Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="small-print">
+      <h2>The small print</h2>
+      <p>The Cryonic name and logo belong to Cryonic Systems LLC and are not under the code or documentation licences (<a href="https://github.com/CryonicSystemsLLC/Cryonic-OS/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>). Ubuntu is a trademark of Canonical Ltd.; Cryonic is built from Ubuntu 26.04 LTS packages and is not endorsed by Canonical. Cinnamon and Linux Mint are trademarks of their respective owners. Windows, NVIDIA, AMD, Intel, Steam and other product names are trademarks of their owners and appear here only to identify hardware and software.</p>
+      <p>This site's text and design are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA-4.0</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

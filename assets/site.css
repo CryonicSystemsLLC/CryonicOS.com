@@ -1,0 +1,939 @@
+/* cryonicos.com: the one stylesheet. Hand-written, no build step, nothing loaded from another host.
+   The colours are Cryonic's own: the Frost palette of its GRUB theme and terminal (packages/cryonic-settings,
+   grub-theme; packages/cryonic-artwork) and the mark's ice blues. README.md lists where each one comes from
+   and the contrast of every text colour. The fonts are the reader's own system fonts: no font file is fetched. */
+
+:root {
+  color-scheme: light dark;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, "SF Mono", Menlo, "Noto Sans Mono",
+    "DejaVu Sans Mono", "Liberation Mono", monospace;
+
+  /* Frost: the header, the hero, the page heads and the footer, in both themes */
+  --frost-ink: #080d1a;
+  --frost-navy: #0b1122;
+  --frost-deep: #141d38;
+  --frost-line: #1c2747;
+  --frost-blue: #406aff;
+  --frost-cyan: #1ca0d2;
+  --frost-ice: #acd8ec;
+  --frost-ice-hover: #c4e4f2;
+  --frost-white: #eef3fa;
+  --frost-text-2: #b4c3dc;
+
+  /* Light theme */
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --tint: #eef3fa;
+  --text: #0b1122;
+  --text-2: #3b4766;
+  --muted: #4f5b78;
+  --link: #2448c8;
+  --link-hover: #1a37a3;
+  --border: #d3dcea;
+  --control: #7486a8;
+  --focus: #2448c8;
+  --code-bg: #eef3fa;
+  --accent-bar: #406aff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1122;
+    --surface: #111a33;
+    --tint: #141d38;
+    --text: #eef3fa;
+    --text-2: #b4c3dc;
+    --muted: #8193b8;
+    --link: #8caeff;
+    --link-hover: #b3c9ff;
+    --border: #26325c;
+    --control: #5f72a0;
+    --focus: #acd8ec;
+    --code-bg: #080d1a;
+    --accent-bar: #acd8ec;
+  }
+}
+
+/* ---- base ------------------------------------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+@media (max-width: 30rem) {
+  body {
+    font-size: 1rem;
+  }
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 0.12em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.005em;
+}
+
+p,
+ul,
+ol,
+dl,
+table {
+  margin: 0 0 1em;
+}
+
+li + li {
+  margin-top: 0.45em;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+:not(pre) > code {
+  font-size: 0.9em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  padding: 0.05em 0.3em;
+}
+
+strong {
+  font-weight: 650;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--frost-ice);
+  color: var(--frost-navy);
+  font-weight: 650;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+}
+
+.skip:focus {
+  top: 0.75rem;
+  color: var(--frost-navy);
+}
+
+.container {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+.measure {
+  max-width: 46rem;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Text on Frost (dark in both themes) */
+.on-frost {
+  --focus: var(--frost-ice);
+  --link: var(--frost-white);
+  --link-hover: #ffffff;
+  color: var(--frost-white);
+}
+
+/* ---- header ---------------------------------------------------------------------------------------------- */
+
+.site-header {
+  background: var(--frost-ink);
+  border-bottom: 1px solid var(--frost-line);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--frost-white);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: #ffffff;
+}
+
+.brand img {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav li + li {
+  margin-top: 0;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  color: var(--frost-text-2);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+/* ---- the hero (the home page) ---------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--frost-navy);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 62% 40%;
+}
+
+/* The shade keeps every word of the hero at AA contrast even where it lies over the brightest snow. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(8, 13, 26, 0.94) 0%, rgba(8, 13, 26, 0.88) 45%, rgba(8, 13, 26, 0.55) 72%,
+      rgba(8, 13, 26, 0.15) 100%),
+    linear-gradient(0deg, rgba(8, 13, 26, 0.55) 0%, rgba(8, 13, 26, 0) 45%);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(30rem, 74vh, 44rem);
+  padding-block: clamp(3rem, 8vh, 6rem);
+}
+
+.hero-copy {
+  max-width: 36rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--frost-ice);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.lede {
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.4;
+}
+
+.hero-sub {
+  margin-bottom: 1.75rem;
+  color: #d5deec;
+}
+
+.hero-note {
+  margin: 1.1rem 0 0;
+  color: #c3cfe3;
+  font-size: 0.9rem;
+}
+
+.cta-links {
+  margin: 1rem 0 0;
+  color: #c3cfe3;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 70rem) {
+  .hero::after {
+    background: linear-gradient(90deg, rgba(8, 13, 26, 0.93) 0%, rgba(8, 13, 26, 0.86) 60%, rgba(8, 13, 26, 0.66) 100%);
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero::after {
+    background: linear-gradient(180deg, rgba(8, 13, 26, 0.86) 0%, rgba(8, 13, 26, 0.82) 55%, rgba(8, 13, 26, 0.76) 100%);
+  }
+
+  .hero-inner {
+    min-height: 0;
+    padding-block: 2.25rem 2.75rem;
+  }
+
+  .hero-photo {
+    object-position: 58% 30%;
+  }
+}
+
+/* The page's one primary action */
+.button-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.5rem 0.85rem 1.15rem;
+  border-radius: 0.8rem;
+  background: var(--frost-ice);
+  color: var(--frost-navy);
+  text-decoration: none;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.button-download:hover {
+  background: var(--frost-ice-hover);
+  color: var(--frost-navy);
+  transform: translateY(-1px);
+}
+
+.button-download:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.button-download svg {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.button-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.button-label {
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.button-meta {
+  color: #24324f;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@media (max-width: 30rem) {
+  .button-download {
+    display: flex;
+    width: 100%;
+  }
+}
+
+/* ---- the page head (inner pages) ------------------------------------------------------------------------- */
+
+.page-head {
+  background:
+    radial-gradient(60rem 30rem at 88% -10%, rgba(64, 106, 255, 0.38), rgba(64, 106, 255, 0) 60%),
+    radial-gradient(40rem 26rem at 0% 120%, rgba(28, 160, 210, 0.3), rgba(28, 160, 210, 0) 60%),
+    var(--frost-navy);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.page-head h1 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+  letter-spacing: -0.025em;
+}
+
+.page-head p {
+  max-width: 46rem;
+  margin-bottom: 0;
+  color: var(--frost-text-2);
+  font-size: 1.1rem;
+}
+
+.page-head p + p {
+  margin-top: 0.75rem;
+}
+
+/* ---- sections -------------------------------------------------------------------------------------------- */
+
+.section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.section + .section {
+  border-top: 1px solid var(--border);
+}
+
+.section-alt {
+  background: var(--tint);
+}
+
+.section-head {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+
+.section-head p {
+  color: var(--text-2);
+  font-size: 1.1rem;
+}
+
+.section-head p:last-child {
+  margin-bottom: 0;
+}
+
+/* The test-build notice under the hero */
+.notice {
+  background: var(--tint);
+  border-bottom: 1px solid var(--border);
+}
+
+.notice .container {
+  padding-block: 1.6rem;
+}
+
+.notice-box {
+  max-width: 52rem;
+  padding-left: 1.1rem;
+  border-left: 4px solid var(--accent-bar);
+}
+
+.notice-box h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+
+.notice-box p {
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* What you get */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li + li {
+  margin-top: 0;
+}
+
+.card {
+  padding: 1.35rem 1.4rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.card h3 {
+  margin-bottom: 0.45rem;
+}
+
+.card p {
+  margin-bottom: 0.6rem;
+  color: var(--text-2);
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.more {
+  font-size: 0.925rem;
+}
+
+.credit {
+  max-width: 46rem;
+  margin: 2rem 0 0;
+  color: var(--text-2);
+}
+
+/* Download */
+.download-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+}
+
+@media (max-width: 52rem) {
+  .download-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.facts {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.facts dt,
+.label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts .copyable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.facts .size {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.hash {
+  display: block;
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums slashed-zero;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.file-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-links li + li {
+  margin-top: 0.9rem;
+}
+
+.file-links a {
+  font-weight: 650;
+}
+
+.file-links span {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.unsigned {
+  margin: 1.5rem 0 0;
+  color: var(--text-2);
+}
+
+/* Lists with a bold lead */
+.points {
+  max-width: 50rem;
+  padding-left: 1.2rem;
+}
+
+.points li + li {
+  margin-top: 0.75rem;
+}
+
+.points li::marker {
+  color: var(--muted);
+}
+
+.steps {
+  max-width: 50rem;
+  padding-left: 1.4rem;
+}
+
+.steps > li + li {
+  margin-top: 0.85rem;
+}
+
+.steps > li::marker {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Two columns where there is room */
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem 3rem;
+}
+
+/* Code with an optional copy button (assets/copy.js adds the button; the page works without it) */
+.codeblock {
+  max-width: 50rem;
+  margin: 0.75rem 0 1.5rem;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+}
+
+.codeblock-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.codeblock pre {
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  flex: none;
+  padding: 0.3rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 0.45rem;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.copy:hover {
+  background: var(--tint);
+}
+
+.copy[data-state="done"] {
+  border-color: var(--accent-bar);
+}
+
+/* Callouts and tables (the install guide) */
+.callout {
+  max-width: 50rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1.2rem;
+  background: var(--tint);
+  border-left: 4px solid var(--accent-bar);
+  border-radius: 0 0.6rem 0.6rem 0;
+}
+
+.callout p:last-child,
+.callout ul:last-child,
+.callout ol:last-child {
+  margin-bottom: 0;
+}
+
+.table-wrap {
+  max-width: 50rem;
+  margin: 1rem 0 1.5rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.toc {
+  max-width: 50rem;
+  margin: 0;
+  padding: 1.1rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+
+.toc ol {
+  columns: 2 14rem;
+  column-gap: 2rem;
+  margin: 0.35rem 0 0;
+  padding-left: 1.3rem;
+}
+
+.toc li {
+  break-inside: avoid;
+}
+
+.toc li + li {
+  margin-top: 0.3rem;
+}
+
+.guide h2 {
+  margin-top: 3rem;
+  scroll-margin-top: 1rem;
+}
+
+.guide .toc {
+  margin-bottom: 0.5rem;
+}
+
+.guide .toc h2 {
+  margin: 0;
+}
+
+.guide h3 {
+  margin-top: 1.75rem;
+}
+
+.guide p,
+.guide .points,
+.guide .steps {
+  max-width: 50rem;
+}
+
+/* ---- footer ---------------------------------------------------------------------------------------------- */
+
+.site-footer {
+  padding-block: 3rem 2.75rem;
+  background: var(--frost-ink);
+  color: var(--frost-text-2);
+  font-size: 0.9rem;
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav li + li {
+  margin-top: 0;
+}
+
+.small-print {
+  max-width: 62rem;
+}
+
+.small-print h2 {
+  margin-bottom: 0.75rem;
+  color: var(--frost-white);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.small-print p {
+  margin-bottom: 0.8em;
+}
+
+/* ---- motion and print ------------------------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .button-download:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .skip,
+  .site-nav,
+  .copy,
+  .hero-photo,
+  .hero::after {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .hero,
+  .page-head,
+  .notice,
+  .section-alt,
+  .site-footer {
+    background: none !important;
+  }
+
+  .on-frost,
+  .hero,
+  .page-head p,
+  .lede,
+  .hero-sub,
+  .hero-note,
+  .cta-links,
+  .site-footer,
+  .brand {
+    color: #000000 !important;
+  }
+
+  .hero-inner {
+    min-height: 0;
+  }
+
+  .button-download {
+    box-shadow: none;
+    border: 1px solid #000000;
+  }
+}
