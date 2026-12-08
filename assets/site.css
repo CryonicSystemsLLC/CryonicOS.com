@@ -687,6 +687,77 @@ a.button-update:hover {
   margin-top: 1rem;
 }
 
+/* See it: the screenshots. Three columns, two up to 64rem wide, one up to 40rem (a phone). Each thumbnail is a plain
+   link to its full-size picture; the width and height on each <img> hold its place on the page before it loads. */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shots li + li {
+  margin-top: 0;
+}
+
+@media (max-width: 64rem) {
+  .shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot a {
+  display: block;
+  border-radius: 0.75rem;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 28px -18px rgba(8, 13, 26, 0.55);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* On hover the frame takes the link colour, two pixels wide */
+.shot a:hover img {
+  border-color: var(--link);
+  box-shadow: 0 0 0 1px var(--link), 0 12px 28px -18px rgba(8, 13, 26, 0.55);
+}
+
+.shot a:focus-visible {
+  outline-offset: 3px;
+  border-radius: 0.75rem;
+}
+
+.shot figcaption {
+  margin-top: 0.65rem;
+  color: var(--text-2);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@media (forced-colors: active) {
+  .shot a:hover img {
+    border-color: LinkText;
+  }
+}
+
 /* Download */
 .download-panel {
   display: grid;
@@ -1103,5 +1174,13 @@ thead th {
 
   .button-update .button-meta {
     color: #000000;
+  }
+
+  .shot {
+    break-inside: avoid;
+  }
+
+  .shot img {
+    box-shadow: none;
   }
 }

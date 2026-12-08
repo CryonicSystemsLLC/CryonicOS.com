@@ -9,7 +9,7 @@ GitHub Pages at cryonicos.com. Written 2026-12-07, for build 55.
 
 ## Before the site goes live
 
-None of this is done yet. Do it in this order.
+Do it in this order.
 
 1. **Make `CryonicSystemsLLC/Cryonic-OS` public,** with `main` as its default branch, before you upload to
    archive.org (step 3): the `NOTICE.txt` beside the ISO names that repository for the source code and for
@@ -35,28 +35,31 @@ None of this is done yet. Do it in this order.
    finished, open <https://archive.org/download/cryonic-os-4-build55/> and check that the four files and the
    torrent are listed. If the torrent is not there, take the Torrent item out of the Download list in `index.html`
    until it is.
-4. **Fill in the two placeholders** in `index.html`: `@ISO_SIZE@` (2 places) and `@ISO_SHA256@` (4 places). See
-   [A new ISO](#a-new-iso); the command there does it.
+4. **Check the size and the checksum** in `index.html`. They were filled in from build 55's public ISO: `5.2 GB`
+   (5,168,375,808 bytes) and SHA-256 `819224d41e786577e3aea52461e68a2401816d463aca0495e6e71879de7e85d4`. The file
+   you uploaded must be that one, with that SHA-256 in its `SHA256SUMS`. If you uploaded another, put in its values
+   with the command in [A new ISO](#a-new-iso).
 5. **Publish:** [GitHub Pages and the DNS](#github-pages-and-the-dns).
 6. **Check the live site.** The button downloads the ISO; the greyed-out update button under it does nothing, as it
    should until there is an update package ([the update button](#the-update-button)). The three check commands print
    `OK` for the downloaded file. Under Download, the SHA256SUMS, Torrent, LICENSE and NOTICE.txt links each open or
    download their file, and "All files of this release" opens the item's page. The two report links open the
-   Hardware report and Bug report forms ([the list](#links-into-the-cryonic-os-repository)).
-   <https://www.cryonicos.com/> ends at <https://cryonicos.com/>. A made-up address, such as
-   <https://cryonicos.com/nothing>, shows the 404 page in the site's colours.
+   Hardware report and Bug report forms ([the list](#links-into-the-cryonic-os-repository)). Each screenshot in See it
+   opens its full-size picture. <https://www.cryonicos.com/> ends at <https://cryonicos.com/>. A made-up address, such
+   as <https://cryonicos.com/nothing>, shows the 404 page in the site's colours.
 
 ## What is here
 
 | File | What it holds |
 |---|---|
-| `index.html` | The home page and download page in one: the hero with the Download button and the update button under it, "This is a test build", What you get, Download (file, size, SHA-256, the archive.org links), What you need, Check the download, Read before you install, How updates work (the update button again), Report, Privacy on this site, and the small print |
+| `index.html` | The home page and download page in one: the hero with the Download button and the update button under it, "This is a test build", What you get, See it (six screenshots), Download (file, size, SHA-256, the archive.org links), What you need, Check the download, Read before you install, How updates work (the update button again), Report, Privacy on this site, and the small print |
 | `install.html` | The short install guide: writing the stick on Windows, macOS and Linux, starting from it with Secure Boot on, the installer's choices, the first start, and where to get help. It links the full guides in the Cryonic-OS repository's `docs/` |
 | `404.html` | What GitHub Pages shows at any address that has no page. Its links start at the site's root (`/assets/site.css`), because it is shown at every depth of the site |
 | `assets/site.css` | The one stylesheet: light and dark themes (`prefers-color-scheme`), the layout from 360 px wide up, Windows' contrast themes (`forced-colors`), print |
 | `assets/copy.js` | The Copy buttons beside the checksum and the commands. Progressive enhancement: without it every page reads and downloads the same, and the text stays selectable |
 | `assets/cryonic.svg` | The Cryonic logo, byte for byte `packages/cryonic-artwork/icons/cryonic.svg` of the Cryonic-OS repository |
 | `assets/johns-hopkins-inlet.jpg` | The hero photograph, Cryonic's default wallpaper (`packages/cryonic-artwork/backgrounds/johns-hopkins-inlet.jpg`), 1920x1080, about 261 KB |
+| `assets/screens/` | The six screenshots of See it, each twice: a full-size JPEG (1600x900) and a thumbnail for the grid (640x360). [The screenshots](#the-screenshots) says what each shows and how to replace them |
 | `favicon.ico`, `apple-touch-icon.png` | The logo at 16, 32 and 48 px (rounded tile, as in the SVG) and at 180 px (square tile: iOS rounds the corners itself) |
 | `CNAME` | `cryonicos.com`: the custom domain GitHub Pages serves |
 | `.nojekyll` | Empty. It tells GitHub Pages to publish the files as they are, without Jekyll |
@@ -71,42 +74,46 @@ touch icon were drawn the same way from the logo's three paths.
 
 ## A new ISO
 
-Every place that changes for a new build, here for build 56 over build 55. Nothing else in the site names a build.
+Every place that changes for a new build, here for build 56 over build 55. Nothing else in the site names a build. The
+screenshots do not name one either, but they show build 55: [the screenshots](#the-screenshots) says when to replace
+them.
 
 | What | Where | How many |
 |---|---|---|
 | The archive.org identifier and file names: `cryonic-os-4-build55` (the item), `cryonic-os-4-build55-amd64.iso` (the ISO), `cryonic-os-4-build55_archive.torrent` (the torrent) | `index.html`: the Download button, "All files of this release", the four links of Download, the file name, the three check commands, the line under them, NOTICE.txt in the small print. `install.html`: the two `dd` commands | 17 (15 without the Torrent item) and 2 (the string `build55`) |
 | The build number in the text: `Build 55`, `build 55` | `index.html`: the line above the title, the button, "This is a test build", the line under Download, and the update button's note, "None yet: build 55 is the newest", in the hero and in How updates work | 6 |
-| The size, `@ISO_SIZE@` the first time | `index.html`: the button and the Size line | 2 |
-| The SHA-256, `@ISO_SHA256@` the first time, 64 lower-case hexadecimal digits | `index.html`: the SHA-256 line and the three check commands | 4 |
+| The size, `5.2 GB` for build 55 | `index.html`: the button and the Size line | 2 |
+| The SHA-256, 64 lower-case hexadecimal digits, build 55's for now | `index.html`: the SHA-256 line and the three check commands | 4 |
 
 Write the size as the button should show it, with one decimal, for example `5.1 GB`. The checksum must be the ISO's
 own, the same as in its `SHA256SUMS`.
 
 This does all four in Windows PowerShell 5.1, in the site's folder, and keeps the files' LF line ends. Put in the new
-values first; for the first fill both build numbers stay `55`:
+values first. The old ones must be what the page shows now, build 55's here:
 
 ```powershell
-$oldBuild = '55';         $newBuild = '55'   # the new build's number: 56 for build 56
-$oldSize  = '@ISO_SIZE@'; $newSize  = '5.1 GB'
-$oldSha   = '@ISO_SHA256@'; $newSha = 'put the 64 hexadecimal digits here'
+$oldBuild = '55';     $newBuild = '56'   # the new build's number
+$oldSize  = '5.2 GB'; $newSize  = 'put the size here'
+$oldSha   = '819224d41e786577e3aea52461e68a2401816d463aca0495e6e71879de7e85d4'
+$newSha   = 'put the 64 hexadecimal digits here'
 foreach ($f in 'index.html', 'install.html') {
+  if ($newSize -cnotmatch '^\d+\.\d GB$' -or $newSha -cnotmatch '^[0-9a-f]{64}$') { throw 'Put in the new size and SHA-256 first: nothing was changed' }
   $p = Join-Path (Get-Location) $f
   $t = [IO.File]::ReadAllText($p)
   $t = $t.Replace("build$oldBuild", "build$newBuild").Replace("Build $oldBuild", "Build $newBuild").Replace("build $oldBuild", "build $newBuild")
   $t = $t.Replace($oldSize, $newSize).Replace($oldSha, $newSha)
   [IO.File]::WriteAllText($p, $t)
 }
-Select-String -Path index.html, install.html -SimpleMatch -Pattern '@ISO_'
+Select-String -Path index.html, install.html -SimpleMatch -Pattern $oldSha
+if ($oldSize -ne $newSize) { Select-String -Path index.html, install.html -SimpleMatch -Pattern $oldSize }
 if ($oldBuild -ne $newBuild) { Select-String -Path index.html, install.html -SimpleMatch -Pattern "build$oldBuild", "uild $oldBuild" }
 ```
 
-The last two lines must print nothing. Then read the two pages again where they speak of the build: "This is a test
+The last three lines must print nothing. Then read the two pages again where they speak of the build: "This is a test
 build", and the update button's note in the hero and in How updates work. While the button is off, the command keeps
 its note true ("None yet: build 56 is the newest"). Once it is on, the note and the link describe the package: if
 either names a build (`Build 56` in the note, `build56` in the link's identifier or file name), check that the command
-has not changed it, and put it back if it has ([the update button](#the-update-button)). For a later size or checksum,
-put the old value in `$oldSize` or `$oldSha`.
+has not changed it, and put it back if it has ([the update button](#the-update-button)).
 
 ## The update button
 
@@ -168,6 +175,85 @@ For a newer package, change the `URL` and the note in both places. To turn the b
 `<button>` above in both places, with the newest build's number in its note, and take the `<li>` of step 3 out of
 Applying a bundle.
 
+## The screenshots
+
+See it, after What you get, shows six screenshots of build 55, all taken in a virtual machine (QEMU) at 1920x1080: the
+installer in the live session of the public ISO, and an installed system with the account Alex and the host name
+`cryonic`. They stand in one column up to 40rem (640 px) wide, as on a phone, in two up to 64rem (1024 px) and in three
+above that. Each thumbnail is a plain link to its full-size picture, with no script.
+
+They are in `assets/screens/`, two JPEGs for each: `<name>.jpg`, 1600x900, and `<name>-thumb.jpg`, 640x360, for the
+grid.
+
+| Name | What it shows |
+|---|---|
+| `desktop-menu` | The desktop with the Cinnamon menu open |
+| `welcome` | Cryonic's welcome page in Firefox, at the top of the page |
+| `files` | Files (Nemo) on the home folder |
+| `terminal` | The terminal running `fastfetch`. Its hardware lines are the virtual machine's, as the line under the heading says |
+| `login` | The login screen |
+| `installer` | The installer at its second step, Location |
+
+Each was scaled from its 1920x1080 PNG with Windows PowerShell 5.1 and System.Drawing (high-quality bicubic) and saved
+as a baseline JPEG at quality 80, with no metadata: no EXIF, no colour profile, no XMP. The full-size pictures are 174
+to 201 KB each. The page loads only the thumbnails, about 233 KB in all, and only when the reader scrolls near them
+(`loading="lazy"`).
+
+See it names no build, so the command in [A new ISO](#a-new-iso) leaves it alone. When a new build changes what the
+pictures show (the wallpaper, the menu, the welcome page, the installer), replace them:
+
+1. **Take new screenshots,** PNGs at 1920x1080, of the installer and of a fresh install. Nothing in them may describe
+   anyone's own computer, home or network, and nothing may be private: give the account a natural, neutral name (Alex
+   here) and the computer a plain host name (`cryonic` here). No test or CI marker, no serial console, no terminal
+   full of test output, no notification, no password. Look at every picture before you keep it, its corners and the
+   panel's tray included. The pictures show the system as it is, its programs' own icons included (Firefox's sits in
+   the panel); `docs/third-party-marks.md` does not say whether its rule of no vendor logos covers a screenshot.
+2. **Make the JPEGs.** In the site's folder, put the PNGs' folder in `$src` and their file names in `$shots`, and run
+   this in Windows PowerShell 5.1. It writes the twelve files over the old ones and lists them:
+
+   ```powershell
+   $src = 'C:\path\to\screenshots'      # the folder that holds the new PNGs, each 1920x1080
+   $shots = [ordered]@{                    # each picture's name on the site, and the PNG it is made from
+     'desktop-menu' = '04-menu.png'
+     'welcome'      = '05-welcome-page.png'
+     'files'        = '07-files.png'
+     'terminal'     = '09-terminal-fastfetch.png'
+     'login'        = '01-login.png'
+     'installer'    = '12-installer-location.png'
+   }
+   Add-Type -AssemblyName System.Drawing
+   $jpeg = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+   $quality = New-Object System.Drawing.Imaging.EncoderParameters 1
+   $quality.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), ([long]80)
+   $edges = New-Object System.Drawing.Imaging.ImageAttributes
+   $edges.SetWrapMode([System.Drawing.Drawing2D.WrapMode]::TileFlipXY)   # no dark seam along the edges
+   foreach ($name in $shots.Keys) {
+     $png = [System.Drawing.Image]::FromFile((Join-Path $src $shots[$name]))
+     if ($png.Width -ne 1920 -or $png.Height -ne 1080) { $png.Dispose(); throw "$($shots[$name]) is not 1920x1080" }
+     foreach ($out in @(@(1600, 900, "$name.jpg"), @(640, 360, "$name-thumb.jpg"))) {
+       $bmp = New-Object System.Drawing.Bitmap $out[0], $out[1], ([System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+       $g = [System.Drawing.Graphics]::FromImage($bmp)
+       $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+       $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+       $g.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+       $g.DrawImage($png, (New-Object System.Drawing.Rectangle 0, 0, $out[0], $out[1]), 0, 0, 1920, 1080, [System.Drawing.GraphicsUnit]::Pixel, $edges)
+       $g.Dispose()
+       $bmp.Save((Join-Path (Get-Location) "assets\screens\$($out[2])"), $jpeg, $quality)
+       $bmp.Dispose()
+     }
+     $png.Dispose()
+   }
+   Get-ChildItem assets\screens | Select-Object Name, Length
+   ```
+
+   A full-size picture should stay under about 250 KB. If one is bigger, put a lower number in place of the 80 and run
+   it again: the photograph's is 75.
+3. **Read See it again** in `index.html`. Each picture's `alt` text and its caption say what it shows: change them
+   where a picture changed. To add, drop or rename a picture, change its `<li>` there and its line in `$shots`. Keep
+   `width="640" height="360"` and `loading="lazy"` on each thumbnail: with them the browser keeps the picture's place
+   before it loads, and loads it only when it is needed. Six fill the rows of two and of three evenly.
+4. Open `index.html` from the folder ([Previewing](#previewing)) and click each picture.
+
 ## GitHub Pages and the DNS
 
 Read against GitHub's documentation on 2026-12-07 ([sources](#sources)). Do the steps in this order: GitHub asks that
@@ -222,7 +308,7 @@ nobody else can take it.
    changes to `CNAME`: pull before your next push.
 
 GitHub Pages' limits, for scale: a published site of at most 1 GB and a soft limit of 100 GB of traffic a month. This
-site is about 370 KB, and the ISO's traffic is archive.org's, not GitHub's.
+site is about 1.7 MB, 1.3 MB of it the screenshots, and the ISO's traffic is archive.org's, not GitHub's.
 
 ## Links into the Cryonic-OS repository
 
@@ -300,11 +386,11 @@ shade (on hover's 70% `#1c2747`, 11.4:1 and 8.1:1).
 
 ## Previewing
 
-Open `index.html` or `install.html` in a browser straight from the folder: the stylesheet, the photograph and the links
-within a page work (seen in Edge, 2026-12-07), but a link to the home page (`./`, `./#…`) opens the folder's file list
-instead. `404.html` looks right only at the site's root on a server, because its links start at `/`. The Copy buttons
-use the clipboard only on `https://` (and `localhost`); elsewhere they select the text and try the browser's older
-copy command, and where that fails they say to press Ctrl+C or Cmd+C.
+Open `index.html` or `install.html` in a browser straight from the folder: the stylesheet, the photograph, the
+screenshots and the links within a page work (seen in Edge, 2026-12-07), but a link to the home page (`./`, `./#…`)
+opens the folder's file list instead. `404.html` looks right only at the site's root on a server, because its links
+start at `/`. The Copy buttons use the clipboard only on `https://` (and `localhost`); elsewhere they select the text
+and try the browser's older copy command, and where that fails they say to press Ctrl+C or Cmd+C.
 
 ## Sources
 
